@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Alondra Friendship Quiz 💖</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(to right, #d0f0ff, #ffe6f0);
+      color: #ff3366;
+      text-align: center;
+      padding: 50px;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 30px;
+    }
+
+    .quiz-container {
+      background: rgba(255,255,255,0.85);
+      padding: 30px;
+      border-radius: 25px;
+      max-width: 600px;
+      margin: 0 auto;
+      box-shadow: 0 0 20px #ff99cc;
+    }
+
+    .question {
+      font-size: 1.5em;
+      margin-bottom: 20px;
+    }
+
+    .options button {
+      display: block;
+      margin: 10px auto;
+      padding: 10px 20px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 15px;
+      background-color: #ff6699;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      width: 80%;
+    }
+
+    .options button:hover {
+      background-color: #ff3366;
+      transform: scale(1.05);
+    }
+
+    #result {
+      font-size: 1.8em;
+      margin-top: 30px;
+    }
+
+    footer {
+      margin-top: 50px;
+      font-size: 1em;
+      color: #ff6699;
+    }
+  </style>
+</head>
+<body>
+  <h1>💖 Alondra Friendship Quiz 💖</h1>
+
+  <div class="quiz-container" id="quiz"></div>
+
+  <div id="result"></div>
+
+  <footer>Test how well you know Alondra! 💕</footer>
+
+  <script>
+    const quizData = [
+      {
+        question: "Which class did we meet in?",
+        options: ["Biology", "Math", "History", "English", "Art"],
+        answer: "Biology"
+      },
+      {
+        question: "Who came up to who first?",
+        options: ["Jocelyn", "Alondra", "A mutual friend", "Teacher", "Nobody"],
+        answer: "Jocelyn"
+      },
+      {
+        question: "Was I sitting alone at the table?",
+        options: ["Yes I was a LONER", "No, I was with friends", "Somewhat", "Only sometimes", "No idea"],
+        answer: "Yes I was a LONER"
+      },
+      {
+        question: "How many classes did we have before?",
+        options: ["6", "5", "4", "7", "3"],
+        answer: "6"
+      },
+      {
+        question: "Does Mr Mendez love seeing us together?",
+        options: ["Fuh nah", "Yes", "Sometimes", "I don’t know", "Maybe"],
+        answer: "Fuh nah"
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const quizContainer = document.getElementById("quiz");
+    const resultDiv = document.getElementById("result");
+
+    function showQuestion() {
+      const q = quizData[currentQuestion];
+      quizContainer.innerHTML = `
+        <div class="question">${q.question}</div>
+        <div class="options">
+          ${q.options.map(option => `<button onclick="selectAnswer('${option}')">${option}</button>`).join('')}
+        </div>
+      `;
+    }
+
+    function selectAnswer(selected) {
+      if(selected === quizData[currentQuestion].answer) score++;
+      currentQuestion++;
+      if(currentQuestion < quizData.length) {
+        showQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      quizContainer.style.display = "none";
+      resultDiv.innerHTML = `
+        🎉 You got ${score} out of ${quizData.length} correct! 🎉<br><br>
+        Send a screenshot of your results! 💖
+      `;
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
